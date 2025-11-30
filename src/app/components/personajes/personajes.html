@@ -1,0 +1,108 @@
+<div class="p-6 bg-gradient-to-b from-gray-100 to-gray-200 min-h-screen">
+
+  <h1 class="text-4xl font-bold mb-6 text-center text-gray-800 tracking-wide drop-shadow-sm">
+    🪄 Personajes del Mundo Mágico
+  </h1>
+
+  <!-- Estado: cargando -->
+  @if (potterService.loading) {
+    <div class="text-blue-600 font-semibold text-center text-lg animate-pulse">
+      Cargando personajes...
+    </div>
+  }
+
+  <!-- Estado: error -->
+  @if (potterService.error) {
+    <div class="text-red-600 font-semibold text-center">
+      {{ potterService.error }}
+    </div>
+  }
+
+  <!-- Botón recargar -->
+  <div class="text-center mb-4">
+    <button
+      (click)="loadCharacters()"
+      class="px-5 py-2.5 bg-purple-700 text-white rounded-full shadow-md hover:bg-purple-800 transition hover:scale-105">
+      🔄 Recargar personajes
+    </button>
+  </div>
+
+  <!-- Tabla -->
+  <div class="overflow-x-auto bg-white shadow-lg rounded-xl border border-gray-300 p-4">
+    <table class="min-w-full">
+      <thead class="bg-gray-800 text-white">
+        <tr>
+          <th class="p-3 font-semibold text-left">Imagen</th>
+          <th class="p-3 font-semibold text-left">Nombre</th>
+          <th class="p-3 font-semibold text-left">Casa</th>
+          <th class="p-3 font-semibold text-left">Actor</th>
+        </tr>
+      </thead>
+
+      <tbody class="divide-y divide-gray-200">
+
+        @for (c of characters; track c.slug) {
+          <tr class="hover:bg-gray-100 transition">
+
+            <!-- Imagen -->
+            <td class="p-3">
+              @if (c.image) {
+                <img
+                  [src]="c.image"
+                  class="w-16 h-16 rounded-lg border border-gray-300 shadow-sm object-cover">
+              } @else {
+                <span class="text-gray-400 italic">Sin imagen</span>
+              }
+            </td>
+
+            <!-- Nombre -->
+            <td class="p-3 font-medium text-gray-800">
+              {{ c.fullName }}
+            </td>
+
+            <!-- Casa -->
+            <td class="p-3">
+              @if (c.hogwartsHouse) {
+
+                <!-- Badge con estilo mágico -->
+                <span
+                  class="px-3 py-1 rounded-full text-white shadow-md font-semibold
+                  text-sm tracking-wide
+                  {{
+                    c.hogwartsHouse === 'Gryffindor' ? 'bg-red-700' :
+                    c.hogwartsHouse === 'Ravenclaw' ? 'bg-blue-700' :
+                    c.hogwartsHouse === 'Slytherin' ? 'bg-green-700' :
+                    c.hogwartsHouse === 'Hufflepuff' ? 'bg-yellow-600 text-black' :
+                    'bg-gray-400'
+                  }}">
+                  {{ c.hogwartsHouse }}
+                </span>
+
+              } @else {
+                <span class="text-gray-500 italic">Sin casa</span>
+              }
+            </td>
+
+            <!-- Actor -->
+            <td class="p-3 text-gray-700">
+              {{ c.interpretedBy }}
+            </td>
+
+          </tr>
+        }
+
+      </tbody>
+    </table>
+  </div>
+
+</div>
+<div class="mt-10 bg-white p-6 rounded-xl shadow-lg border border-gray-300">
+  <h2 class="text-3xl font-bold mb-4 text-center text-gray-800">
+    Distribución de personajes por casa
+  </h2>
+
+  <div class="relative h-[400px]">
+    <canvas #graficoPersonajes></canvas>
+  </div>
+</div>
+
